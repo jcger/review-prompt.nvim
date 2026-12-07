@@ -6,6 +6,7 @@ local MAX_BODY = 12
 local BODY_WIDTH = 64
 
 local ns
+local visible = true
 
 local function abspath(path)
   if not path or path == "" then return "" end
@@ -103,6 +104,7 @@ function M.redraw_buf(bufnr, comments)
   if not ns or not vim.api.nvim_buf_is_valid(bufnr) then return end
   if vim.bo[bufnr].buftype ~= "" then return end
   pcall(vim.api.nvim_buf_clear_namespace, bufnr, ns, 0, -1)
+  if not visible then return end
 
   local path = vim.api.nvim_buf_get_name(bufnr)
   if path == "" then return end
@@ -145,6 +147,12 @@ function M.redraw_buf(bufnr, comments)
       virt_lines = virt,
     })
   end
+end
+
+function M.toggle(comments)
+  visible = not visible
+  M.redraw_all(comments)
+  vim.notify("Review comments " .. (visible and "shown" or "hidden"), vim.log.levels.INFO)
 end
 
 function M.redraw_all(comments)

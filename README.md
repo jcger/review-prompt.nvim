@@ -38,6 +38,7 @@ The review keys follow tuicr: comment, move between notes, copy the review, and 
       manage = "<leader>rl",
       export = "<leader>ry",
       mode   = "<leader>rr",
+      visibility = "<leader>rh",
     },
     review_leader = ";",
     comment_types = { "issue", "suggestion", "note" },
@@ -66,6 +67,7 @@ These stay out of the way of normal editing:
 | `<leader>rl` | n     | Open the summary                            |
 | `<leader>ry` | n     | Copy the review to the clipboard            |
 | `<leader>rr` | n     | Toggle review mode                          |
+| `<leader>rh` | n     | Hide or show review comments                |
 | `<leader>rx` | n     | Clear all review comments                   |
 
 `<leader>ry` copies and leaves the comments in place. `:Review clip!` copies and then clears them.
@@ -163,6 +165,7 @@ require("review-prompt").setup({
     manage = "<leader>rl", -- summary
     export = "<leader>ry", -- copy, does not clear
     mode   = "<leader>rr", -- toggle review mode
+    visibility = "<leader>rh", -- hide or show comment marks
     clear  = "<leader>rx", -- clear all comments without asking
   },
   review_leader = ";", -- with review_maps.note, this is ;c
